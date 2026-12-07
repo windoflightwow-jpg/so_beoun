@@ -1,0 +1,1544 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTER ENERGY | 몬스터 베버리지</title>
+
+<style>
+
+:root {
+    --green: #95d600;
+    --black: #111111;
+    --gray: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, "맑은 고딕", sans-serif;
+    background: white;
+    color: #111;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s;
+}
+
+/* 상단 안내 */
+
+.top-bar {
+    background: #95d600;
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 상단 메뉴 */
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.account-button {
+    background: transparent;
+    color: white;
+    font-size: 13px;
+}
+
+.cart-button {
+    background: var(--green);
+    color: black;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+/* 메인 배너 */
+
+.hero {
+    min-height: 580px;
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.eyebrow {
+    color: #588400;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 72px);
+    line-height: 1.2;
+    margin: 22px 0;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #659500;
+}
+
+.hero h2 {
+    font-size: 23px;
+    font-style: italic;
+}
+
+.hero p {
+    margin: 25px 0;
+    color: #666;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 16px 32px;
+    background: #111;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #111;
+}
+
+.main-button:hover {
+    background: var(--green);
+    color: black;
+}
+
+/* 공통 영역 */
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.section-title p {
+    color: #777;
+}
+
+/* 회사 소개 */
+
+.company-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.company-layout img {
+    width: 100%;
+    object-fit: contain;
+}
+
+.company-text h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.company-text p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.brand-banner {
+    margin-top: 45px;
+    background: #111;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.brand-banner h2 {
+    color: var(--green);
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+/* 상품 소개 */
+
+.products {
+    background: var(--gray);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #0002;
+}
+
+.product-image {
+    height: 340px;
+    background: white;
+    padding: 20px;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.03);
+}
+
+.product-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #111;
+    color: white;
+    font-size: 11px;
+    padding: 5px 12px;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+.product-info {
+    padding: 25px;
+    border-top: 1px solid #eee;
+}
+
+.product-info small {
+    color: #777;
+}
+
+.product-info h3 {
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.product-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.price {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.add-button {
+    width: 100%;
+    padding: 14px;
+    background: #111;
+    color: white;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background: var(--green);
+    color: black;
+}
+
+.product-description {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 35px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.product-description h3 {
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+/* 영양정보 */
+
+.nutrition-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.nutrition-photo {
+    border: 1px solid #111;
+    padding: 15px;
+}
+
+.nutrition-photo img {
+    width: 100%;
+    display: block;
+}
+
+.nutrition-card {
+    border: 1px solid #ddd;
+    border-left: 5px solid var(--green);
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.nutrition-card h3 {
+    color: #588400;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.nutrition-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+.nutrition-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+    background: #111;
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+.nutrition-summary div {
+    padding: 15px;
+}
+
+.nutrition-summary strong {
+    display: block;
+    color: var(--green);
+    font-size: 38px;
+}
+
+/* 가격 비교 */
+
+.comparison {
+    background: var(--gray);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #111;
+    color: white;
+}
+
+th, td {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.monster-row {
+    background: #eaf7d2;
+    font-weight: bold;
+}
+
+.graph {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 35px;
+    margin-top: 30px;
+}
+
+.graph h3 {
+    margin-bottom: 25px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 70px;
+    gap: 15px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.bar-track {
+    height: 25px;
+    background: #eee;
+}
+
+.bar {
+    height: 100%;
+    background: #888;
+}
+
+.bar.green {
+    background: var(--green);
+}
+
+.notice {
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* 장바구니 */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 200;
+}
+
+.overlay.open {
+    display: block;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: min(420px, 100%);
+    height: 100%;
+    background: white;
+    padding: 30px;
+    z-index: 300;
+    box-shadow: -5px 0 30px #0003;
+    transition: right 0.3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #111;
+    padding-bottom: 15px;
+}
+
+.close-button {
+    font-size: 30px;
+    background: transparent;
+}
+
+.cart-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.quantity-button {
+    padding: 5px 12px;
+    background: #eee;
+    margin: 5px;
+}
+
+.cart-total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+/* 로그인 및 회원가입 */
+
+.account-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 400;
+    align-items: center;
+    justify-content: center;
+}
+
+.account-modal.open {
+    display: flex;
+}
+
+.account-box {
+    background: white;
+    padding: 35px;
+    width: min(400px, 90%);
+}
+
+.account-box h2 {
+    margin-bottom: 20px;
+}
+
+.account-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+.account-box .close-button {
+    float: right;
+}
+
+/* 하단 */
+
+footer {
+    background: #111;
+    color: #aaa;
+    padding: 50px 8%;
+}
+
+.footer-layout {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+footer h2 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+footer a {
+    display: block;
+    margin-bottom: 5px;
+}
+
+footer a:hover {
+    color: var(--green);
+}
+
+.copyright {
+    margin-top: 35px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+/* 모바일 화면 */
+
+@media (max-width: 850px) {
+
+    header {
+        position: relative;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero,
+    .company-layout,
+    .nutrition-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 6%;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .nutrition-summary strong {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    MONSTER ENERGY — UNLEASH YOUR MONSTER
+</div>
+
+<!-- 상단 메뉴 -->
+
+<header>
+
+    <a href="#home" class="logo">
+        MONSTER <span>ENERGY</span>
+        <small>MONSTER BEVERAGE</small>
+    </a>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#company">회사 소개</a>
+        <a href="#products">제품 라인업</a>
+        <a href="#nutrition">영양정보</a>
+        <a href="#comparison">가격 비교</a>
+    </nav>
+
+    <div class="header-buttons">
+
+        <button class="account-button"
+                onclick="openAccount('로그인')">
+            로그인
+        </button>
+
+        <button class="account-button"
+                onclick="openAccount('회원가입')">
+            회원가입
+        </button>
+
+        <button class="cart-button"
+                onclick="openCart()">
+            장바구니 (<span id="cartCount">0</span>)
+        </button>
+
+    </div>
+
+</header>
+
+<!-- 메인 홈페이지 -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <div class="eyebrow">
+            MONSTER ENERGY
+        </div>
+
+        <h1>
+            네 안의 괴물을<br>
+            <span>해방시켜라!</span>
+        </h1>
+
+        <h2>Unleash Your Monster!</h2>
+
+        <p>
+            강렬한 에너지와 독보적인 맛.<br>
+            다양한 몬스터 에너지 제품을 만나보세요.
+        </p>
+
+        <a class="main-button" href="#products">
+            제품 둘러보기 →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="./images/company.png"
+             alt="몬스터 에너지 제품 라인업">
+
+    </div>
+
+</div>
+
+<!-- 회사 소개 -->
+
+<section id="company">
+
+    <div class="section-title">
+        <div class="eyebrow">01 / ABOUT US</div>
+        <h2>몬스터 베버리지</h2>
+        <p>MONSTER BEVERAGE CORPORATION</p>
+    </div>
+
+    <div class="company-layout">
+
+        <img src="./images/company.png"
+             alt="몬스터 베버리지 제품">
+
+        <div class="company-text">
+
+            <h3>회사 소개</h3>
+
+            <p>
+                몬스터 에너지는 강렬한 에너지와
+                독보적인 맛을 선보이는 글로벌 브랜드입니다.
+            </p>
+
+            <p>
+                오리지널 에너지 음료, 제로 음료,
+                스포츠 영양 음료 등 다양한 제품을 제공합니다.
+            </p>
+
+            <p>
+                다채로운 맛과 개성으로 소비자의
+                다양한 취향을 만족시킵니다.
+            </p>
+
+            <a class="main-button" href="#products">
+                제품 라인업 보기
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="brand-banner">
+        <h2>MONSTER ENERGY</h2>
+        <p>네 안의 괴물을 해방시켜라!</p>
+        <p>Unleash Your Monster!</p>
+    </div>
+
+</section>
+
+<!-- 제품 라인업 -->
+
+<section class="products" id="products">
+
+    <div class="section-title">
+
+        <div class="eyebrow">02 / OUR PRODUCTS</div>
+
+        <h2>제품 라인업</h2>
+
+        <p>당신의 취향에 맞는 몬스터를 만나보세요.</p>
+
+    </div>
+
+    <div class="product-grid">
+
+        <!-- 오리지널 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <span class="product-tag">ORIGINAL</span>
+
+                <img src="./images/original.png"
+                     alt="몬스터 오리지널">
+
+            </div>
+
+            <div class="product-info">
+
+                <small>MONSTER ENERGY</small>
+
+                <h3>몬스터 오리지널</h3>
+
+                <p>몬스터의 대표적인 강렬하고 독특한 맛.</p>
+
+                <p>355mL</p>
+
+                <span class="price">2,300원</span>
+
+                <button class="add-button"
+                    onclick="addCart(
+                        '몬스터 오리지널',
+                        2300,
+                        './images/original.png'
+                    )">
+                    장바구니 담기
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- 울트라 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <span class="product-tag">ZERO SUGAR</span>
+
+                <img src="./images/ultra.png"
+                     alt="몬스터 울트라">
+
+            </div>
+
+            <div class="product-info">
+
+                <small>MONSTER ENERGY ULTRA</small>
+
+                <h3>몬스터 울트라</h3>
+
+                <p>당류 0g, 가볍고 상쾌한 시트러스 풍미.</p>
+
+                <p>355mL</p>
+
+                <span class="price">2,300원</span>
+
+                <button class="add-button"
+                    onclick="addCart(
+                        '몬스터 울트라',
+                        2300,
+                        './images/ultra.png'
+                    )">
+                    장바구니 담기
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- 파이프라인 펀치 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <span class="product-tag">JUICE</span>
+
+                <img src="./images/punch.png"
+                     alt="파이프라인 펀치">
+
+            </div>
+
+            <div class="product-info">
+
+                <small>MONSTER ENERGY JUICE</small>
+
+                <h3>파이프라인 펀치</h3>
+
+                <p>열대 과일의 달콤하고 상큼한 풍미.</p>
+
+                <p>355mL</p>
+
+                <span class="price">2,300원</span>
+
+                <button class="add-button"
+                    onclick="addCart(
+                        '파이프라인 펀치',
+                        2300,
+                        './images/punch.png'
+                    )">
+                    장바구니 담기
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="product-description">
+
+        <h3>네 안의 괴물을 해방시켜라!</h3>
+
+        <p>
+            몬스터 에너지는 강렬한 에너지와
+            독보적인 맛을 선보이는 글로벌 브랜드입니다.<br>
+            오리지널 에너지 음료, 제로 음료,
+            스포츠 영양 음료 등 다양한 제품을 제공합니다.<br>
+            다채로운 맛과 개성으로 소비자의
+            다양한 취향을 만족시킵니다.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 제품 성분 및 영양정보 -->
+
+<section id="nutrition">
+
+    <div class="section-title">
+
+        <div class="eyebrow">
+            03 / NUTRITION INFORMATION
+        </div>
+
+        <h2>제품 성분 및 영양정보</h2>
+
+        <p>몬스터 에너지의 주요 성분을 확인하세요.</p>
+
+    </div>
+
+    <div class="nutrition-layout">
+
+        <div class="nutrition-photo">
+
+            <img src="./images/nutrition.png"
+                 alt="몬스터 에너지 울트라 영양정보">
+
+        </div>
+
+        <div>
+
+            <div class="nutrition-card">
+                <h3>카페인</h3>
+                <p>
+                    중추신경계를 자극하여
+                    각성 작용을 일으키는 성분입니다.
+                </p>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>타우린</h3>
+                <p>
+                    체내 여러 생리적 기능에 관여하는
+                    아미노산 유사 물질입니다.
+                </p>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>이노시톨</h3>
+                <p>
+                    세포의 신호 전달과 관련된 물질입니다.
+                </p>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>비타민 B군</h3>
+                <p>
+                    체내 에너지 대사에 관여하는
+                    영양소입니다.
+                </p>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>L-카르니틴</h3>
+                <p>
+                    지방산의 미토콘드리아 내 이동에
+                    관여하는 물질입니다.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="nutrition-summary">
+
+        <div>
+            <strong>355mL</strong>
+            총 내용량
+        </div>
+
+        <div>
+            <strong>14kcal</strong>
+            열량
+        </div>
+
+        <div>
+            <strong>0g</strong>
+            당류
+        </div>
+
+    </div>
+
+    <p class="notice">
+        ※ 몬스터 에너지 울트라 355mL 기준입니다.
+        제품별 성분 및 함량은 다를 수 있습니다.
+    </p>
+
+</section>
+
+<!-- 가격 비교 -->
+
+<section class="comparison" id="comparison">
+
+    <div class="section-title">
+
+        <div class="eyebrow">
+            04 / PRICE COMPARISON
+        </div>
+
+        <h2>카페인 음료 가격 비교</h2>
+
+        <p>주요 카페인 음료 5종의 가격 및 용량 비교</p>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>제품명</th>
+                    <th>용량</th>
+                    <th>판매 가격</th>
+                    <th>100mL당 가격</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr class="monster-row">
+                    <td>몬스터 에너지</td>
+                    <td>355mL</td>
+                    <td>2,300원</td>
+                    <td>648원</td>
+                </tr>
+
+                <tr>
+                    <td>핫식스</td>
+                    <td>250mL</td>
+                    <td>1,700원</td>
+                    <td>680원</td>
+                </tr>
+
+                <tr>
+                    <td>레드불</td>
+                    <td>250mL</td>
+                    <td>2,400원</td>
+                    <td>960원</td>
+                </tr>
+
+                <tr>
+                    <td>박카스 F</td>
+                    <td>120mL</td>
+                    <td>660원</td>
+                    <td>550원</td>
+                </tr>
+
+                <tr>
+                    <td>구론산 바몬드</td>
+                    <td>150mL</td>
+                    <td>530원</td>
+                    <td>353원</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="graph">
+
+        <h3>100mL당 가격 비교</h3>
+
+        <div class="bar-row">
+            <span>몬스터</span>
+            <div class="bar-track">
+                <div class="bar green"
+                     style="width:67.5%"></div>
+            </div>
+            <b>648원</b>
+        </div>
+
+        <div class="bar-row">
+            <span>핫식스</span>
+            <div class="bar-track">
+                <div class="bar"
+                     style="width:70.8%"></div>
+            </div>
+            <b>680원</b>
+        </div>
+
+        <div class="bar-row">
+            <span>레드불</span>
+            <div class="bar-track">
+                <div class="bar"
+                     style="width:100%"></div>
+            </div>
+            <b>960원</b>
+        </div>
+
+        <div class="bar-row">
+            <span>박카스</span>
+            <div class="bar-track">
+                <div class="bar"
+                     style="width:57.3%"></div>
+            </div>
+            <b>550원</b>
+        </div>
+
+        <div class="bar-row">
+            <span>구론산</span>
+            <div class="bar-track">
+                <div class="bar"
+                     style="width:36.8%"></div>
+            </div>
+            <b>353원</b>
+        </div>
+
+    </div>
+
+    <p class="notice">
+        ※ 과제용 비교 가격입니다.
+        판매처와 구매 시점에 따라 달라질 수 있으며,
+        동일 판매처 기준의 비교가 아닙니다.
+    </p>
+
+</section>
+
+<!-- 장바구니 -->
+
+<div class="overlay"
+     id="overlay"
+     onclick="closeCart()">
+</div>
+
+<aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h2>장바구니</h2>
+
+        <button class="close-button"
+                onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+
+        총 결제 금액:
+        <span id="totalPrice">0</span>원
+
+    </div>
+
+    <button class="add-button"
+            onclick="checkout()">
+        구매하기
+    </button>
+
+    <br><br>
+
+    <button class="add-button"
+            onclick="clearCart()">
+        장바구니 비우기
+    </button>
+
+</aside>
+
+<!-- 로그인 및 회원가입 화면 -->
+
+<div class="account-modal" id="accountModal">
+
+    <div class="account-box">
+
+        <button class="close-button"
+                onclick="closeAccount()">
+            ×
+        </button>
+
+        <h2 id="accountTitle">로그인</h2>
+
+        <p class="notice">
+            과제용 화면입니다. 실제 개인정보를 입력하지 마세요.
+        </p>
+
+        <br>
+
+        <input type="text"
+               placeholder="아이디 (예시)"
+               autocomplete="off">
+
+        <input type="password"
+               placeholder="비밀번호 (예시)"
+               autocomplete="off">
+
+        <button class="add-button"
+                onclick="accountSubmit()"
+                id="accountSubmitButton">
+            로그인
+        </button>
+
+    </div>
+
+</div>
+
+<!-- 홈페이지 하단 -->
+
+<footer>
+
+    <div class="footer-layout">
+
+        <div>
+
+            <h2>MONSTER ENERGY</h2>
+
+            <p>Unleash Your Monster!</p>
+
+            <p>몬스터 베버리지</p>
+
+        </div>
+
+        <div>
+
+            <h3>QUICK MENU</h3>
+
+            <a href="#company">회사 소개</a>
+            <a href="#products">제품 라인업</a>
+            <a href="#nutrition">영양정보</a>
+            <a href="#comparison">가격 비교</a>
+
+        </div>
+
+        <div>
+
+            <h3>SHOPPING</h3>
+
+            <a href="#products">상품 둘러보기</a>
+
+            <button class="cart-button"
+                    onclick="openCart()">
+                장바구니 확인
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        본 웹사이트는 대학 웹코딩 기초 프로젝트를 위한
+        비공식 제작물입니다.
+
+    </div>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script>
+
+let cart = [];
+
+/* 장바구니 열기 */
+
+function openCart() {
+
+    document.getElementById("cartPanel")
+        .classList.add("open");
+
+    document.getElementById("overlay")
+        .classList.add("open");
+
+}
+
+/* 장바구니 닫기 */
+
+function closeCart() {
+
+    document.getElementById("cartPanel")
+        .classList.remove("open");
+
+    document.getElementById("overlay")
+        .classList.remove("open");
+
+}
+
+/* 상품 추가 */
+
+function addCart(name, price, image) {
+
+    const existing = cart.find(
+        item => item.name === name
+    );
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+    openCart();
+
+}
+
+/* 상품 삭제 */
+
+function removeCart(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+/* 수량 변경 */
+
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+
+    }
+
+    updateCart();
+
+}
+
+/* 장바구니 전체 삭제 */
+
+function clearCart() {
+
+    cart = [];
+
+    updateCart();
+
+}
+
+/* 장바구니 화면 갱신 */
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    let total = 0;
+
+    let count = 0;
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            '<p style="padding:30px 0;color:#777">' +
+            '장바구니가 비어 있습니다.</p>';
+
+    }
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+        container.innerHTML += `
+
+            <div class="cart-item">
+
+                <img src="${item.image}"
+                     alt="${item.name}">
+
+                <div class="cart-item-info">
+
+                    <strong>${item.name}</strong>
+
+                    <p>
+                        ${(item.price * item.quantity)
+                        .toLocaleString()}원
+                    </p>
+
+                    <button class="quantity-button"
+                        onclick="changeQuantity(${index}, -1)">
+                        −
+                    </button>
+
+                    ${item.quantity}개
+
+                    <button class="quantity-button"
+                        onclick="changeQuantity(${index}, 1)">
+                        +
+                    </button>
+
+                    <button class="quantity-button"
+                        onclick="removeCart(${index})">
+                        삭제
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("cartCount")
+        .textContent = count;
+
+    document.getElementById("totalPrice")
+        .textContent = total.toLocaleString();
+
+}
+
+/* 구매하기 */
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("장바구니가 비어 있습니다.");
+
+    } else {
+
+        alert("과제용 홈페이지입니다. 실제 결제는 진행되지 않습니다.");
+
+    }
+
+}
+
+/* 로그인 및 회원가입 */
+
+function openAccount(type) {
+
+    document.getElementById("accountTitle")
+        .textContent = type;
+
+    document.getElementById("accountSubmitButton")
+        .textContent = type;
+
+    document.getElementById("accountModal")
+        .classList.add("open");
+
+}
+
+function closeAccount() {
+
+    document.getElementById("accountModal")
+        .classList.remove("open");
+
+    document.querySelectorAll(".account-box input")
+        .forEach(input => input.value = "");
+
+}
+
+function accountSubmit() {
+
+    alert("과제용 화면입니다. 실제 계정 기능은 연결되지 않았습니다.");
+
+    closeAccount();
+
+}
+
+/* ESC 키로 창 닫기 */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeCart();
+
+        closeAccount();
+
+    }
+
+});
+
+updateCart();
+
+</script>
+
+</body>
+</html>
